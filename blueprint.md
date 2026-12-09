@@ -12,6 +12,7 @@ This is a simple web application that generates lottery numbers.
 *   **Dark/Light Mode Toggle:** Switch between dark and light themes with persistence using `localStorage`.
 *   **Real-time Market Data:** WTI Oil and Silver price mini charts at the top of the site, integrated with theme switching.
 *   **Partnership Inquiry Form:** A simple contact form for partnerships, powered by Formspree.
+*   **쌍등기 (Ssangdeunggi) game:** A self-contained 3D action RPG prototype served at `/ssangdeung/` (`ssangdeung/index.html`, loads three.js from jsDelivr). The lotto page links to it from the top controls ("쌍등기 게임 하기").
 
 ## Design
 
@@ -43,5 +44,8 @@ This is a simple web application that generates lottery numbers.
     *   Implement the logic to generate 6 unique random numbers.
     *   Add an event listener to the "Generate" button.
     *   Implement theme toggle logic with `localStorage` persistence.
+4.  **Game page (`ssangdeung/index.html`):**
+    *   Single HTML file (v1.7) copied from the 쌍등기 prototype; no build step.
+    *   Add a "쌍등기 게임 하기" link next to the theme toggle on the lotto page.
 
 

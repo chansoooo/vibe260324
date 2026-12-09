@@ -73,7 +73,25 @@ h1, h2 {
 .controls {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
     margin-bottom: 1rem;
+}
+
+#game-link {
+    color: var(--accent-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--accent-color);
+    border-radius: 0.5rem;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+#game-link:hover {
+    background-color: var(--accent-color);
+    color: #ffffff;
 }
 
 #theme-toggle {
