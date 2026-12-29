@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>일테동 테니스 동호회</title>
-<meta name="description" content="일테동 테니스 동호회. 매주 토요일 오전 10시~12시, 2코트. 참여와 대기를 신청하세요.">
+<meta name="description" content="일테동 테니스 동호회. 매주 토요일 오전 10시~12시, 염창동 JD Tennis Club. 참여와 대기를 신청하세요.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
@@ -34,7 +34,12 @@ nav a:first-child{margin-right:auto;font-weight:700}
 nav svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,72px);align-items:center}
 h1{font-size:clamp(40px,6.2vw,52px)}
-.when{font-size:20px;font-weight:500;margin-top:14px}
+.when{font-size:20px;font-weight:700;margin-top:14px}
+.info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:14px 0 0;padding-top:14px;border-top:2px solid #ffffff50}
+.info dt{font-weight:700}
+.info dd{margin:0}
+.info a{color:var(--ball);font-weight:700;text-underline-offset:4px}
+.info small{display:block;font-size:14px}
 #days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 16px}
 .mon{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
 .mon strong{font-size:22px}
@@ -83,7 +88,13 @@ h1{font-size:clamp(40px,6.2vw,52px)}
 <section class="band hero" id="home"><div class="in">
 <div>
 <h1>일테동 테니스 동호회</h1>
-<p class="when">매주 토요일 오전 10시~12시, 2코트</p>
+<p class="when">매주 토요일 오전 10시~12시</p>
+<dl class="info">
+<dt>장소</dt><dd><a href="https://www.jdtennisclub.com/" target="_blank" rel="noopener">JD Tennis Club</a><small>염창동, 서울특별시 강서구 염창동 284-50</small></dd>
+<dt>코트</dt><dd>6층 5번/6번, 2코트</dd>
+<dt>시설</dt><dd>보관함(5층), 주차 무료, 샤워실 좋음</dd>
+<dt>참석</dt><dd>월 3회 참석 가능(고정 2, 대기 참석 1)<small>단, 참석자 10명 미만일 경우 횟수와 상관없이 참여 가능</small></dd>
+</dl>
 <div class="mon"><button id="prev" type="button" aria-label="이전 달">‹</button><strong class="ym" aria-live="polite"></strong><button id="next" type="button" aria-label="다음 달">›</button></div>
 <div id="days" role="group" aria-label="모임 날짜"></div>
 <div class="mt"><p class="mh" id="mh">회원 목록</p><button id="edit" type="button" aria-pressed="false">회원 삭제</button></div>
