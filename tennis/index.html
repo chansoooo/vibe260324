@@ -30,8 +30,10 @@ input:not([type=checkbox]){width:100%;border:0;padding:8px 14px;background:#fff;
 <style>
 nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:8px max(5vw,16px);background:var(--green)}
 nav a{color:var(--line);text-decoration:none;padding:10px 0;font-weight:500}
-nav a:first-child{margin-right:auto;font-weight:700}
-nav svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+nav a:first-child{margin-right:auto;font-weight:700;display:flex;align-items:center;line-height:1.35}
+.nb{display:inline-block}
+@media(max-width:900px){nav a:first-child{flex-basis:100%}}
+nav svg{flex:none;width:20px;height:20px;vertical-align:-4px;margin-right:8px}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,72px);align-items:center}
 h1{font-size:clamp(40px,6.2vw,52px)}
 .when{font-size:20px;font-weight:700;margin-top:14px}
@@ -83,7 +85,7 @@ h1{font-size:clamp(40px,6.2vw,52px)}
 
 @media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav aria-label="메뉴"><a href="#home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="#dcf046"/><path d="M3.5 3.2q6 6.800 0 13.600M16.500 3.200q-6 6.800 0 13.600" fill="none" stroke="#fff" stroke-width="1.600"/></svg>일테동 테니스</a><a href="#gameBox">게임 기록</a><a href="#rank">순위</a><a href="#month">월별 명단</a><a href="#guide">신청 방법</a></nav>
+<nav aria-label="메뉴"><a href="#home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="#dcf046"/><path d="M3.5 3.2q6 6.800 0 13.600M16.500 3.200q-6 6.800 0 13.600" fill="none" stroke="#fff" stroke-width="1.600"/></svg><span>삼성에스디에스 사내 동호회 - <span class="nb">일산테니스 동호회(일테동)</span></span></a><a href="#gameBox">게임 기록</a><a href="#rank">순위</a><a href="#month">월별 명단</a><a href="#guide">신청 방법</a></nav>
 <main>
 <section class="band hero" id="home"><div class="in">
 <div>
