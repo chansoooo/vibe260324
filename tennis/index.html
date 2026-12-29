@@ -36,6 +36,10 @@ nav a:first-child{margin-right:auto;font-weight:700;display:flex;align-items:cen
 nav svg{flex:none;width:20px;height:20px;vertical-align:-4px;margin-right:8px}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,72px);align-items:center}
 h1{font-size:clamp(40px,6.2vw,52px)}
+#exL{display:flex;align-items:center;gap:12px;min-height:46px;margin:0 0 16px;padding:8px 14px;border-radius:6px;background:var(--deep);font-weight:500;cursor:pointer}
+#exL:has(:checked){background:var(--ball);color:var(--ink);font-weight:700}
+#exL input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--ink)}
+#exL:has(:disabled){opacity:.6;cursor:default}
 .when{font-size:20px;font-weight:700;margin-top:14px}
 .info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:14px 0 0;padding-top:14px;border-top:2px solid #ffffff50}
 .info dt{font-weight:700}
@@ -99,6 +103,7 @@ h1{font-size:clamp(40px,6.2vw,52px)}
 </dl>
 <div class="mon"><button id="prev" type="button" aria-label="이전 달">‹</button><strong class="ym" aria-live="polite"></strong><button id="next" type="button" aria-label="다음 달">›</button></div>
 <div id="days" role="group" aria-label="모임 날짜"></div>
+<label id="exL"><input type="checkbox" id="ex"><span id="exT">예외: 40명까지 참여</span></label>
 <div class="mt"><p class="mh" id="mh">회원 목록</p><button id="edit" type="button" aria-pressed="false">회원 삭제</button></div>
 <p id="hint">누를 때마다 참여, 대기, 미신청 순서로 바뀌어요.</p>
 <ul id="members" aria-labelledby="mh"></ul>
@@ -176,7 +181,7 @@ summary{padding:14px 0;font-weight:700;cursor:pointer}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 #set button{background:var(--ink);color:var(--line)}
 #set input[type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--clay)}
-#cap{font-size:22px;font-weight:700;min-width:3.200em;text-align:center}
+
 .bk{display:grid;gap:14px;max-width:620px;padding-bottom:20px}
 .bk p{margin:0}
 .bk button{background:var(--ink);color:var(--line)}
@@ -199,14 +204,13 @@ dialog div{display:grid;gap:10px;margin-top:16px}
 <section class="band" id="guide"><div class="in">
 <h2>신청 방법</h2>
 <dl>
-<div><dt>참여</dt><dd>날짜를 고르고 회원 이름을 한 번 누르면 참여예요. 정원이 차 있으면 대기 순번에 올라가고, 자리가 나면 자동으로 참여가 됩니다.</dd></div>
+<div><dt>참여</dt><dd>날짜를 고르고 회원 이름을 한 번 누르면 참여예요. 정원은 10명이고, 예외로 체크한 날은 40명까지예요. 정원이 차 있으면 대기 순번에 올라가고, 자리가 나면 자동으로 참여가 됩니다.</dd></div>
 <div><dt>대기</dt><dd>아직 확실하지 않으면 한 번 더 눌러 대기로 두세요. 자동으로 참여가 되지 않으니, 확정되면 참여로 바꾸세요.</dd></div>
 <div><dt>변경과 취소</dt><dd>대기에서 한 번 더 누르면 신청이 취소돼요.</dd></div>
 <div><dt>게임 기록</dt><dd>날짜를 고르고 게임 추가를 누른 뒤, 참여자 네 명과 점수를 고르세요. 고르는 즉시 저장되고 지난 모임도 기록할 수 있어요.</dd></div>
 </dl>
 <details><summary>운영진 설정</summary>
 <form id="set">
-<div class="row"><span>매주 정원 (최대 12명)</span><button type="button" id="minus" aria-label="정원 2명 줄이기">−</button><output id="cap">12명</output><button type="button" id="plus" aria-label="정원 2명 늘리기">+</button></div>
 <label class="row"><input type="checkbox" id="off"><span id="offL">이 날은 쉬어요</span></label>
 <label for="memo">이 날의 공지</label>
 <input id="memo" maxlength="80" placeholder="예: 1번 코트만 사용합니다">
@@ -239,9 +243,10 @@ const sats=m=>{const [y,mo]=m.split('-').map(Number),o=[];for(let d=1;d<=new Dat
 const nice=d=>`${+d.slice(5,7)}월 ${+d.slice(8)}일`;
 let soon=upcoming(),day=soon,month=day.slice(0,7),rows=[],mem=[],conf={},db=null,ready=false,busy=false,ro=false,pick=null,memoDirty=false;
 const say=t=>{$('msg').textContent=t};
-// 정원은 바꾼 때부터 적용해 지난 명단이 달라지지 않게 함
-const hist=()=>Array.isArray(conf.club?.hist)?conf.club.hist:[];
-const cap=(d=day)=>{const c=Number(hist().filter(h=>h.from<=d).sort((a,b)=>a.from<b.from?-1:1).at(-1)?.cap);return c>=4&&c<=12?c:12};
+// 정원은 10명 고정. 예외로 체크한 날만 40명 (settings/날짜 문서의 hist에 저장)
+const CAP=10,CAP_EX=40;
+const isEx=d=>Array.isArray(conf[d]?.hist)&&conf[d].hist.some(h=>h?.cap===CAP_EX);
+const cap=(d=day)=>isEx(d)?CAP_EX:CAP;
 // 이름을 연달아 누르는 동안의 상태. 누르기를 멈추면 마지막 상태만 저장
 const pend=new Map();
 const eff=()=>{if(!pend.size)return rows;const o=rows.filter(r=>![...pend.values()].some(p=>p.id===r.id));for(const p of pend.values())if(p.want)o.push({id:p.id,date:p.date,name:p.name,want:p.want,at:p.at});return o};
@@ -298,8 +303,8 @@ function draw(){
  $('left').textContent=!ready||off?'':day<soon?'지난 모임':ins.length<c?`${c-ins.length}자리 남음`:'정원 마감';
  drawGames(ins);drawRank();
  $('add').disabled=!ready||busy||ro;
- for(const i of['minus','plus','save','off','memo'])$(i).disabled=!ready||busy||ro;
- $('cap').textContent=cap(soon)+'명';$('offL').textContent=`${nice(day)}은 쉬어요`;
+ for(const i of['save','off','memo'])$(i).disabled=!ready||busy||ro;
+ $('ex').checked=isEx(day);$('ex').disabled=!ready||busy||ro||day<soon;$('exT').textContent=`${nice(day)} 예외: 40명까지 참여`;$('offL').textContent=`${nice(day)}은 쉬어요`;
  if(!memoDirty){$('memo').value=memo;$('off').checked=off}
 }
 async function write(fn,ok){
@@ -327,11 +332,11 @@ $('dIn').onclick=()=>choose('in');$('dWait').onclick=()=>choose('wait');
 $('dClose').onclick=()=>$('dlg').close();
 $('dDel').onclick=()=>{const p=pick;$('dlg').close();write(()=>db.doc('rsvps/'+p.row.id).delete(),`${p.name}님의 ${nice(p.day)} 신청을 취소했어요.`)};
 $('dOut').onclick=()=>{const p=pick;$('dlg').close();write(()=>db.doc('members/'+p.mid).delete(),`${p.name}님을 회원 목록에서 삭제했어요. 신청 기록은 남아 있어요.`)};
-const step=n=>{const c=cap(soon)+n;if(c>=4&&c<=12)write(()=>db.doc('settings/club').set({hist:[...hist().filter(h=>h.from<soon),{from:soon,cap:c}]}),`${nice(soon)}부터 정원을 ${c}명으로 바꿨어요.`)};
-$('minus').onclick=()=>step(-2);$('plus').onclick=()=>step(2);
+const dayDoc=(d,v)=>{const o={off:!!conf[d]?.off,note:String(conf[d]?.note||''),...v};if(!('hist' in o)&&isEx(d))o.hist=conf[d].hist;return o};
+$('ex').onchange=()=>{const d=day,on=$('ex').checked;write(()=>db.doc('settings/'+d).set(dayDoc(d,{hist:on?[{from:d,cap:CAP_EX}]:[]})),()=>on?`${nice(d)}은 예외로 40명까지 참여할 수 있어요.`:`${nice(d)} 정원을 10명으로 되돌렸어요.${lists(d).waits.some(r=>r.auto)?' 10명을 넘은 사람은 자동 대기로 옮겼어요.':''}`)};
 $('memo').oninput=$('off').onchange=()=>{memoDirty=true};
 $('set').onsubmit=async e=>{e.preventDefault();const d=day,v={off:$('off').checked,note:$('memo').value.trim()};
- if(await write(()=>db.doc('settings/'+d).set(v),`${nice(d)} 설정을 저장했어요.`)){memoDirty=false;const b=$('save');b.textContent='저장했어요';setTimeout(()=>b.textContent='저장',1800)}};
+ if(await write(()=>db.doc('settings/'+d).set(dayDoc(d,v)),`${nice(d)} 설정을 저장했어요.`)){memoDirty=false;const b=$('save');b.textContent='저장했어요';setTimeout(()=>b.textContent='저장',1800)}};
 $('copyM').onclick=async()=>{const b=$('copyM'),n=(a,num)=>a.map((r,i)=>(num?`${i+1}. `:'')+r.name).join(', ')||'없음';
  try{await navigator.clipboard.writeText(`[일테동 테니스] ${+month.slice(0,4)}년 ${+month.slice(5)}월 명단\n`+sats(month).map(d=>{const {ins,waits}=lists(d);return `\n${nice(d)}(토)${conf[d]?.off?' 쉬는 날':''}\n참석 ${ins.length}명: ${n(ins)}\n대기 ${waits.length}명: ${n(waits,true)}`}).join('\n'));b.textContent='복사했어요'}catch{b.textContent='복사하지 못했어요'}
  setTimeout(()=>b.textContent='월 명단 복사',1800)};
@@ -423,7 +428,7 @@ $('bkFile').onchange=async()=>{const f=$('bkFile').files[0];$('bkFile').value=''
  const c=current(),names=new Set(mem.map(m=>m.name)),sign=new Set(rows.map(r=>r.date+'|'+r.name));missing={};
  for(const k in CLEAN){const ids=new Set(c[k].map(x=>x.id));missing[k]=(Array.isArray(b.data[k])?b.data[k]:[]).flatMap(x=>{const v=x&&CLEAN[k](x);
   if(!v||typeof x.id!=='string'||!/^[\w-]{1,100}$/.test(x.id)||ids.has(x.id)||(k==='members'&&names.has(v.name))||(k==='rsvps'&&sign.has(v.date+'|'+v.name)))return [];return [[x.id,v]]})}
- const L=[['members','회원','명'],['rsvps','신청','건'],['games','게임','건'],['settings','정원·공지 설정','건']].filter(([k])=>missing[k].length);
+ const L=[['members','회원','명'],['rsvps','신청','건'],['games','게임','건'],['settings','예외·공지 설정','건']].filter(([k])=>missing[k].length);
  if(!L.length){bsay('없어진 기록이 없어요. 백업한 내용이 모두 그대로 있습니다.');return}
  const at=new Date(b.savedAt);$('rsD').textContent=`${isNaN(at)?'':`${at.getMonth()+1}월 ${at.getDate()}일 `}백업에는 있는데 지금은 없는 기록이에요. 백업한 뒤에 일부러 취소하거나 삭제한 것도 되살아나니 필요한 것만 고르세요.`;
  $('rsL').replaceChildren(...L.map(([k,t,u])=>{const l=el('label'),i=el('input');i.type='checkbox';i.checked=true;i.id='rs-'+k;l.append(i,`${t} ${missing[k].length}${u}`);return l}));bsay('');$('rs').showModal()};
