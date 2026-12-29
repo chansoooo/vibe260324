@@ -47,40 +47,69 @@ const currentNumbersContainer = document.getElementById('current-numbers');
 const historyContainer = document.getElementById('history');
 const themeToggle = document.getElementById('theme-toggle');
 
-// Market Widgets Rendering
+// Market cards. `symbol` shows a TradingView mini chart.
+// `krxCode` shows a link card instead: TradingView does not allow KRX symbols in embedded widgets.
+const MARKET_ITEMS = [
+    { title: 'WTI 유가', symbol: 'TVC:USOIL' },
+    { title: '은', symbol: 'TVC:SILVER' },
+    { title: '삼성전자', krxCode: '005930' },
+    { title: 'SK하이닉스', krxCode: '000660' },
+    { title: '삼성에스디에스', krxCode: '018260' },
+    { title: 'AMD', symbol: 'NASDAQ:AMD' },
+    { title: '테슬라', symbol: 'NASDAQ:TSLA' },
+    { title: '스페이스X', symbol: 'NASDAQ:SPCX' }
+];
+
+function createChart(symbol, theme) {
+    const container = document.createElement('div');
+    container.className = 'tradingview-widget-container';
+    const script = document.createElement('script');
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
+    script.async = true;
+    script.textContent = JSON.stringify({
+        symbol,
+        width: '100%',
+        height: '100%',
+        locale: 'kr',
+        dateRange: '1D',
+        colorTheme: theme,
+        isTransparent: true,
+        autosize: true,
+        largeChartUrl: ''
+    });
+    container.appendChild(script);
+    return container;
+}
+
+function createStockLink(item) {
+    const link = document.createElement('a');
+    link.className = 'stock-link';
+    link.href = `https://finance.naver.com/item/main.naver?code=${item.krxCode}`;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', `${item.title} 시세, 네이버 증권 새 창`);
+    const code = document.createElement('span');
+    code.className = 'stock-code';
+    code.textContent = item.krxCode;
+    const action = document.createElement('span');
+    action.className = 'stock-action';
+    action.textContent = '네이버에서 시세 보기';
+    link.append(code, action);
+    return link;
+}
+
 function renderMarketWidgets(isLight) {
     const theme = isLight ? 'light' : 'dark';
-    const widgets = [
-        { id: 'wti-oil-widget', symbol: 'TVC:USOIL', title: 'WTI Oil' },
-        { id: 'silver-widget', symbol: 'TVC:SILVER', title: 'Silver' }
-    ];
-
-    widgets.forEach(widget => {
-        const container = document.getElementById(widget.id);
-        if (!container) return;
-        
-        container.innerHTML = ''; // Clear previous widget
-        
-        const script = document.createElement('script');
-        script.type = 'text/javascript';
-        script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
-        script.async = true;
-        script.innerHTML = JSON.stringify({
-            "symbol": widget.symbol,
-            "width": "100%",
-            "height": "100%",
-            "locale": "en",
-            "dateRange": "1D",
-            "colorTheme": theme,
-            "trendLineColor": "rgba(41, 98, 255, 1)",
-            "underLineColor": "rgba(41, 98, 255, 0.3)",
-            "underLineBottomColor": "rgba(41, 98, 255, 0)",
-            "isTransparent": true,
-            "autosize": true,
-            "largeChartUrl": ""
-        });
-        container.appendChild(script);
+    const cards = MARKET_ITEMS.map(item => {
+        const card = document.createElement('div');
+        card.className = 'market-card';
+        const title = document.createElement('div');
+        title.className = 'market-title';
+        title.textContent = item.title;
+        card.append(title, item.symbol ? createChart(item.symbol, theme) : createStockLink(item));
+        return card;
     });
+    document.getElementById('market-ticker').replaceChildren(...cards);
 }
 
 // Theme Toggle Logic

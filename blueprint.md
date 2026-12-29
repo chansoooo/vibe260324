@@ -10,7 +10,7 @@ This is a simple web application that generates lottery numbers.
 *   Display the generated numbers.
 *   Display a history of the last 5 generated number sets.
 *   **Dark/Light Mode Toggle:** Switch between dark and light themes with persistence using `localStorage`.
-*   **Real-time Market Data:** WTI Oil and Silver price mini charts at the top of the site, integrated with theme switching.
+*   **Real-time Market Data:** WTI Oil, Silver, AMD, Tesla and SpaceX (SPCX) mini charts at the top of the site, integrated with theme switching. Samsung Electronics, SK hynix and Samsung SDS are link cards to Naver Finance, because TradingView blocks KRX symbols in embedded widgets. The list is `MARKET_ITEMS` in `main.js`.
 *   **Partnership Inquiry Form:** A simple contact form for partnerships, powered by Formspree.
 *   **쌍등기 (Ssangdeunggi) game:** A self-contained 3D action RPG prototype served at `/ssangdeung/` (`ssangdeung/index.html`, loads three.js from jsDelivr). The lotto page links to it from the top controls ("쌍등기 게임 하기").
 *   **일테동 테니스 동호회:** Saturday sign-up, game score log and yearly ranking page at `/tennis/`, with JSON backup/restore and Excel export. Shared data lives in Firebase Firestore (`tennis/firebase-config.js`, `tennis/store.js`, rules in `tennis/firestore.rules`). The lotto page links to it from the top controls ("테니스 동호회").
@@ -21,7 +21,7 @@ This is a simple web application that generates lottery numbers.
 *   **Colors:** A modern color palette with dark (default) and light modes.
 *   **Typography:** Clear and readable fonts.
 *   **Components:**
-    *   Real-time WTI Oil and Silver mini charts (TradingView).
+    *   Market cards, 4 columns on desktop and 2 on phones (TradingView charts and Naver Finance links).
     *   A theme toggle button.
     *   A "Generate" button for lottery numbers.
     *   A display area for current and historical numbers.
