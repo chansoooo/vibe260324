@@ -103,7 +103,7 @@ h1{font-size:clamp(40px,6.2vw,52px)}
 </dl>
 <div class="mon"><button id="prev" type="button" aria-label="이전 달">‹</button><strong class="ym" aria-live="polite"></strong><button id="next" type="button" aria-label="다음 달">›</button></div>
 <div id="days" role="group" aria-label="모임 날짜"></div>
-<label id="exL"><input type="checkbox" id="ex"><span id="exT">예외: 40명까지 참여</span></label>
+<label id="exL"><input type="checkbox" id="ex"><span id="exT">참석자 예외(대회 등): 40명까지 참여</span></label>
 <div class="mt"><p class="mh" id="mh">회원 목록</p><button id="edit" type="button" aria-pressed="false">회원 삭제</button></div>
 <p id="hint">누를 때마다 참여, 대기, 미신청 순서로 바뀌어요.</p>
 <ul id="members" aria-labelledby="mh"></ul>
@@ -304,7 +304,7 @@ function draw(){
  drawGames(ins);drawRank();
  $('add').disabled=!ready||busy||ro;
  for(const i of['save','off','memo'])$(i).disabled=!ready||busy||ro;
- $('ex').checked=isEx(day);$('ex').disabled=!ready||busy||ro||day<soon;$('exT').textContent=`${nice(day)} 예외: 40명까지 참여`;$('offL').textContent=`${nice(day)}은 쉬어요`;
+ $('ex').checked=isEx(day);$('ex').disabled=!ready||busy||ro||day<soon;$('exT').textContent=`${nice(day)} 참석자 예외(대회 등): 40명까지 참여`;$('offL').textContent=`${nice(day)}은 쉬어요`;
  if(!memoDirty){$('memo').value=memo;$('off').checked=off}
 }
 async function write(fn,ok){
