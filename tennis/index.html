@@ -36,7 +36,7 @@ nav a:first-child{margin-right:auto;font-weight:700;display:flex;align-items:cen
 nav svg{flex:none;width:20px;height:20px;vertical-align:-4px;margin-right:8px}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,72px);align-items:center}
 h1{font-size:clamp(40px,6.2vw,52px)}
-#exL{display:flex;align-items:center;gap:12px;min-height:46px;margin:0 0 16px;padding:8px 14px;border-radius:6px;background:var(--deep);font-weight:500;cursor:pointer}
+#exL{display:flex;align-items:center;gap:12px;min-height:46px;margin:0 0 16px;padding:8px 14px;border-radius:6px;background:var(--deep);font-size:14px;font-weight:500;cursor:pointer}
 #exL:has(:checked){background:var(--ball);color:var(--ink);font-weight:700}
 #exL input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--ink)}
 #exL:has(:disabled){opacity:.6;cursor:default}
@@ -103,7 +103,7 @@ h1{font-size:clamp(40px,6.2vw,52px)}
 </dl>
 <div class="mon"><button id="prev" type="button" aria-label="이전 달">‹</button><strong class="ym" aria-live="polite"></strong><button id="next" type="button" aria-label="다음 달">›</button></div>
 <div id="days" role="group" aria-label="모임 날짜"></div>
-<label id="exL"><input type="checkbox" id="ex"><span id="exT">참석자 예외(대회 등): 40명까지 참여</span></label>
+<label id="exL"><input type="checkbox" id="ex"><span id="exT">참석자 예외(운영진전용, 대회 등)</span></label>
 <div class="mt"><p class="mh" id="mh">회원 목록</p><button id="edit" type="button" aria-pressed="false">회원 삭제</button></div>
 <p id="hint">누를 때마다 참여, 대기, 미신청 순서로 바뀌어요.</p>
 <ul id="members" aria-labelledby="mh"></ul>
@@ -304,7 +304,7 @@ function draw(){
  drawGames(ins);drawRank();
  $('add').disabled=!ready||busy||ro;
  for(const i of['save','off','memo'])$(i).disabled=!ready||busy||ro;
- $('ex').checked=isEx(day);$('ex').disabled=!ready||busy||ro||day<soon;$('exT').textContent=`${nice(day)} 참석자 예외(대회 등): 40명까지 참여`;$('offL').textContent=`${nice(day)}은 쉬어요`;
+ $('ex').checked=isEx(day);$('ex').disabled=!ready||busy||ro||day<soon;$('exT').textContent=`${nice(day)} 참석자 예외(운영진전용, 대회 등)`;$('offL').textContent=`${nice(day)}은 쉬어요`;
  if(!memoDirty){$('memo').value=memo;$('off').checked=off}
 }
 async function write(fn,ok){
