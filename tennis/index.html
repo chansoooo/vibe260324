@@ -106,7 +106,7 @@ h1{font-size:clamp(40px,6.2vw,52px)}
 #none{padding:22px 0;border-block:2px solid #ffffff50;font-size:18px}
 </style>
 <section class="band" id="wait"><div class="in">
-<div class="top"><h2>대기 명단</h2><button id="copy" type="button">단톡방용 명단 복사</button></div>
+<div class="top"><h2>대기 명단</h2></div>
 <ol id="waits"></ol>
 <p id="none">아직 대기자가 없어요.</p>
 </div></section>
@@ -253,7 +253,6 @@ function draw(){
  $('waits').replaceChildren(...waits.map((r,i)=>{const l=el('li'),b=chip(r),s=el('span',r.name);s.append(el('small',r.auto?'자리가 나면 자동 참여':'참여 미정'));b.replaceChildren(el('b',i+1),s);l.append(b);return l}));
  $('none').hidden=!ready||waits.length>0;
  $('add').disabled=!ready||busy||ro;
- $('copy').disabled=!ready;
  for(const i of['minus','plus','save','off','memo'])$(i).disabled=!ready||busy||ro;
  $('cap').textContent=cap(soon)+'명';$('offL').textContent=`${nice(day)}은 쉬어요`;
  if(!memoDirty){$('memo').value=memo;$('off').checked=off}
@@ -288,10 +287,6 @@ $('minus').onclick=()=>step(-2);$('plus').onclick=()=>step(2);
 $('memo').oninput=$('off').onchange=()=>{memoDirty=true};
 $('set').onsubmit=async e=>{e.preventDefault();const d=day,v={off:$('off').checked,note:$('memo').value.trim()};
  if(await write(()=>db.doc('settings/'+d).set(v),`${nice(d)} 설정을 저장했어요.`)){memoDirty=false;const b=$('save');b.textContent='저장했어요';setTimeout(()=>b.textContent='저장',1800)}};
-$('copy').onclick=async()=>{const {ins,waits}=lists(),b=$('copy'),n=a=>a.length?a.map((r,i)=>`${i+1}. ${r.name}`).join('\n'):'없음';
- const memo=$('note').hidden?'':$('note').textContent+'\n';
- try{await navigator.clipboard.writeText(`[일테동 테니스] ${nice(day)}(토) 10~12시, 2코트\n${memo}\n참여 ${ins.length}/${cap()}명\n${n(ins)}\n\n대기 ${waits.length}명\n${n(waits)}`);b.textContent='복사했어요'}catch{b.textContent='복사하지 못했어요'}
- setTimeout(()=>b.textContent='단톡방용 명단 복사',1800)};
 $('copyM').onclick=async()=>{const b=$('copyM'),n=(a,num)=>a.map((r,i)=>(num?`${i+1}. `:'')+r.name).join(', ')||'없음';
  try{await navigator.clipboard.writeText(`[일테동 테니스] ${+month.slice(0,4)}년 ${+month.slice(5)}월 명단\n`+sats(month).map(d=>{const {ins,waits}=lists(d);return `\n${nice(d)}(토)${conf[d]?.off?' 쉬는 날':''}\n참석 ${ins.length}명: ${n(ins)}\n대기 ${waits.length}명: ${n(waits,true)}`}).join('\n'));b.textContent='복사했어요'}catch{b.textContent='복사하지 못했어요'}
  setTimeout(()=>b.textContent='월 명단 복사',1800)};
