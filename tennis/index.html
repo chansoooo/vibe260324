@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>일테동 테니스 동호회</title>
+<meta name="description" content="일테동 테니스 동호회. 매주 토요일 오전 10시~12시, 2코트. 참여와 대기를 신청하세요.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--clay:#a8431f;--court:#c65a30;--deep:#7d2e14;--green:#0f3b2d;--ball:#dcf046;--ink:#2a120a;--line:#fff8f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:var(--clay);color:var(--line);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px)}
+p{margin:0}
+button,input{font:inherit;min-height:46px;border-radius:6px}
+button{cursor:pointer;border:0;padding:8px 18px;font-weight:700;color:var(--ink);background:var(--line)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+input:not([type=checkbox]){width:100%;border:0;padding:8px 14px;background:#fff;color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:8px max(5vw,16px);background:var(--green)}
+nav a{color:var(--line);text-decoration:none;padding:10px 0;font-weight:500}
+nav a:first-child{margin-right:auto;font-weight:700}
+nav svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,72px);align-items:center}
+h1{font-size:clamp(40px,6.2vw,52px)}
+.when{font-size:20px;font-weight:500;margin-top:14px}
+#days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 16px}
+.mon{display:flex;align-items:center;justify-content:space-between;margin-top:24px}
+.mon strong{font-size:22px}
+.mon button{background:var(--deep);color:var(--line);min-width:46px;font-size:20px;padding:4px}
+#days .past:not([aria-pressed=true]){background:none;box-shadow:inset 0 0 0 2px var(--deep)}
+#days button{padding:8px 2px;background:var(--deep);color:var(--line);line-height:1.3}
+#days button small{display:block;font-size:13px;font-weight:400}
+#days button[aria-pressed=true]{background:var(--line);color:var(--ink)}
+#members{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+#members button{touch-action:manipulation;width:100%;padding:6px 4px;line-height:1.3;min-height:52px}
+#members small{display:block;font-size:13px;font-weight:400}
+#members .yes{background:var(--ball)}
+#members .wait{background:var(--green);color:var(--line)}
+.mh{font-size:18px;font-weight:700}
+.mt{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#edit{background:none;color:var(--line);text-decoration:underline;text-underline-offset:4px;font-weight:500;padding:8px 0}
+#members.del button{background:none;color:var(--line);box-shadow:inset 0 0 0 2px var(--line)}
+#join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}
+#join label{grid-column:1/-1;font-weight:500;margin-bottom:-4px}
+#add{background:var(--deep);color:var(--line)}
+#msg{min-height:26px;margin-top:12px;font-weight:500}
+#note{margin-bottom:12px;padding:10px 14px;background:var(--line);color:var(--ink);border-radius:6px;font-weight:500}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:12px}
+#count{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.courts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,20px)}
+.court{position:relative;aspect-ratio:11/19;background:var(--court);padding:12px 8px;display:grid;grid-template-rows:1fr 1fr;gap:28px;box-shadow:0 0 0 clamp(5px,1vw,10px) var(--deep)}
+.court>svg{position:absolute;inset:0;width:100%;height:100%}
+.half{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:space-evenly;padding:0 6%}
+.half button,.half span{min-height:44px;padding:4px;font-size:15px;border-radius:22px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;line-height:36px}
+.half button{box-shadow:0 3px 0 #0003}
+.half span{border:2px dashed #fff8f0a0;line-height:32px;font-size:13px}
+.sub{font-size:14px;margin-top:20px}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="메뉴"><a href="#home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="#dcf046"/><path d="M3.5 3.2q6 6.800 0 13.600M16.500 3.200q-6 6.800 0 13.600" fill="none" stroke="#fff" stroke-width="1.600"/></svg>일테동 테니스</a><a href="#wait">대기 명단</a><a href="#month">월별 명단</a><a href="#guide">신청 방법</a></nav>
+<main>
+<section class="band hero" id="home"><div class="in">
+<div>
+<h1>일테동 테니스 동호회</h1>
+<p class="when">매주 토요일 오전 10시~12시, 2코트</p>
+<div class="mon"><button id="prev" type="button" aria-label="이전 달">‹</button><strong class="ym" aria-live="polite"></strong><button id="next" type="button" aria-label="다음 달">›</button></div>
+<div id="days" role="group" aria-label="모임 날짜"></div>
+<div class="mt"><p class="mh" id="mh">회원 목록</p><button id="edit" type="button" aria-pressed="false">회원 삭제</button></div>
+<p id="hint">누를 때마다 참여, 대기, 미신청 순서로 바뀌어요.</p>
+<ul id="members" aria-labelledby="mh"></ul>
+<p id="noM" hidden>아래에서 회원을 먼저 추가해 주세요.</p>
+<form id="join">
+<label for="name">회원 추가</label>
+<input id="name" maxlength="300" autocomplete="off" placeholder="여러 명은 쉼표로 구분" required>
+<button id="add">추가</button>
+</form>
+<p id="msg" role="status">명단을 불러오는 중이에요.</p>
+</div>
+<div>
+<p id="note" hidden></p>
+<div class="top"><span id="count"></span><span id="left"></span></div>
+<div class="courts" id="courts"></div>
+<p class="sub">신청한 순서대로 보여요. 실제 조 편성은 아니에요.</p>
+</div>
+</div></section>
+
+<style>
+#wait{background:var(--green)}
+#wait .top{margin-bottom:18px}
+#waits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+#waits button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:60px}
+#waits b{font-size:22px;font-variant-numeric:tabular-nums}
+#waits small{display:block;font-size:13px;font-weight:400}
+#none{padding:22px 0;border-block:2px solid #ffffff50;font-size:18px}
+</style>
+<section class="band" id="wait"><div class="in">
+<div class="top"><h2>대기 명단</h2><button id="copy" type="button">단톡방용 명단 복사</button></div>
+<ol id="waits"></ol>
+<p id="none">아직 대기자가 없어요.</p>
+</div></section>
+
+<style>
+#month{background:#f3dfcb;color:var(--ink)}
+#month table{width:100%;border-collapse:collapse;margin-top:18px}
+#month th,#month td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid #2a120a40}
+#month thead th{border-bottom:2px solid var(--ink)}
+#month th:first-child{width:7.500em}#month th:last-child,#month td:last-child{width:32%;padding-right:0}
+#month tbody button{padding:0;background:none;min-height:44px;margin:-10px 0;text-decoration:underline;text-underline-offset:4px;font-size:18px}
+#month td b{display:block}
+#month h3{font-size:20px;margin:32px 0 10px}
+#sum{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:0 28px}
+#sum li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #2a120a40}
+#sum li span:last-child{flex:none}
+@media(max-width:480px){#month th:first-child{width:4.800em}#month td,#month th{padding-right:10px}}
+</style>
+<section class="band" id="month"><div class="in">
+<div class="mon" style="margin:0"><h2><span class="ym"></span> 명단</h2><button id="copyM" type="button" style="font-size:16px;padding:8px 18px">월 명단 복사</button></div>
+<table><thead><tr><th scope="col">토요일</th><th scope="col">참석자</th><th scope="col">대기자</th></tr></thead><tbody id="mrows"></tbody></table>
+<h3>이 달의 회원별 횟수</h3>
+<ul id="sum"></ul><p id="sum0">이 달에는 아직 신청이 없어요.</p>
+</div></section>
+
+<style>
+#guide{background:var(--line);color:var(--ink)}
+#guide dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px 40px;margin:22px 0 34px}
+#guide dt{font-weight:700;font-size:20px}
+#guide dd{margin:4px 0 0}
+details{border-top:2px solid var(--ink)}
+summary{padding:14px 0;font-weight:700;cursor:pointer}
+#set{display:grid;gap:16px;max-width:520px;padding-bottom:8px}
+#set input:not([type=checkbox]){border:2px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#set button{background:var(--ink);color:var(--line)}
+#set input[type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--clay)}
+#cap{font-size:22px;font-weight:700;min-width:3.200em;text-align:center}
+footer{background:var(--deep);padding:22px max(5vw,16px)}
+dialog{border:0;border-radius:10px;padding:24px;width:min(92vw,360px);background:var(--line);color:var(--ink)}
+dialog::backdrop{background:#2a120ab0}
+dialog div{display:grid;gap:10px;margin-top:16px}
+#dIn{background:var(--ball)}
+#dWait{background:var(--green);color:var(--line)}
+#dOut{background:none;text-decoration:underline;font-weight:500}
+#dDel{background:var(--clay);color:#fff}
+#dClose{background:#ecdccd}
+</style>
+<section class="band" id="guide"><div class="in">
+<h2>신청 방법</h2>
+<dl>
+<div><dt>참여</dt><dd>날짜를 고르고 회원 이름을 한 번 누르면 참여예요. 정원이 차 있으면 대기 명단에 순서대로 올라가고, 자리가 나면 자동으로 참여가 됩니다.</dd></div>
+<div><dt>대기</dt><dd>아직 확실하지 않으면 한 번 더 눌러 대기로 두세요. 자동으로 참여가 되지 않으니, 확정되면 참여로 바꾸세요.</dd></div>
+<div><dt>변경과 취소</dt><dd>대기에서 한 번 더 누르면 신청이 취소돼요. 코트나 대기 명단의 이름을 눌러도 바꾸거나 취소할 수 있어요.</dd></div>
+</dl>
+<details><summary>운영진 설정</summary>
+<form id="set">
+<div class="row"><span>매주 정원 (최대 12명)</span><button type="button" id="minus" aria-label="정원 2명 줄이기">−</button><output id="cap">12명</output><button type="button" id="plus" aria-label="정원 2명 늘리기">+</button></div>
+<label class="row"><input type="checkbox" id="off"><span id="offL">이 날은 쉬어요</span></label>
+<label for="memo">이 날의 공지</label>
+<input id="memo" maxlength="80" placeholder="예: 1번 코트만 사용합니다">
+<div><button id="save">저장</button></div>
+</form></details>
+</div></section>
+</main>
+<footer><div class="in">일테동 테니스 동호회, 토요일 오전 10시에 만나요.</div></footer>
+<dialog id="dlg" aria-labelledby="dName"><h2 id="dName"></h2><p id="dDay"></p><div><button id="dIn" type="button">참여</button><button id="dWait" type="button">대기</button><button id="dDel" type="button">신청 취소</button><button id="dClose" type="button">닫기</button><button id="dOut" type="button">회원 목록에서 삭제</button></div></dialog>
+
+<script src="firebase-config.js"></script>
+<script src="store.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+// 한국 시간 기준으로 아직 끝나지 않은 다음 토요일
+const upcoming=()=>{const k=new Date(Date.now()+9*36e5);let add=(6-k.getUTCDay()+7)%7;if(!add&&k.getUTCHours()>=12)add=7;
+ return new Date(Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()+add)).toISOString().slice(0,10)};
+const sats=m=>{const [y,mo]=m.split('-').map(Number),o=[];for(let d=1;d<=new Date(Date.UTC(y,mo,0)).getUTCDate();d++)if(new Date(Date.UTC(y,mo-1,d)).getUTCDay()===6)o.push(`${m}-${String(d).padStart(2,'0')}`);return o};
+const nice=d=>`${+d.slice(5,7)}월 ${+d.slice(8)}일`;
+let soon=upcoming(),day=soon,month=day.slice(0,7),rows=[],mem=[],conf={},db=null,ready=false,busy=false,ro=false,pick=null,memoDirty=false;
+const say=t=>{$('msg').textContent=t};
+// 정원은 바꾼 때부터 적용해 지난 명단이 달라지지 않게 함
+const hist=()=>Array.isArray(conf.club?.hist)?conf.club.hist:[];
+const cap=(d=day)=>{const c=Number(hist().filter(h=>h.from<=d).sort((a,b)=>a.from<b.from?-1:1).at(-1)?.cap);return c>=4&&c<=12?c:12};
+// 이름을 연달아 누르는 동안의 상태. 누르기를 멈추면 마지막 상태만 저장
+const pend=new Map();
+const eff=()=>{if(!pend.size)return rows;const o=rows.filter(r=>![...pend.values()].some(p=>p.id===r.id));for(const p of pend.values())if(p.want)o.push({id:p.id,date:p.date,name:p.name,want:p.want,at:p.at});return o};
+const lists=(d=day)=>{const a=eff().filter(r=>r.date===d).sort((x,y)=>x.at-y.at||(x.id<y.id?-1:1)),w=a.filter(r=>r.want==='in'),c=cap(d);
+ return{ins:w.slice(0,c),waits:[...w.slice(c).map(r=>({...r,auto:true})),...a.filter(r=>r.want!=='in')]}};
+const LINES='<svg viewBox="0 0 110 190" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff8f0" stroke-width="2.500"><path vector-effect="non-scaling-stroke" d="M4 4H106V186H4ZM17 4V186M93 4V186M17 46H93M17 144H93M55 46V144M55 4v4M55 186v-4"/></g><path d="M0 97H110V101H0Z" fill="#7d2e14" opacity=".45"/><path d="M0 93H110V97H0Z" fill="#fff"/></svg>';
+function chip(r){const b=el('button',r.name,'');b.type='button';b.title=r.name;b.disabled=ro;b.onclick=()=>open(r);return b}
+function go(d){day=d;month=d.slice(0,7);memoDirty=false;say('');draw()}
+function shift(n){const [y,m]=month.split('-').map(Number),x=new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7),l=sats(x);go(l.includes(soon)?soon:l[0])}
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+function drawMonth(ds){
+ const by=new Map();
+ $('mrows').replaceChildren(...ds.map(d=>{const {ins,waits}=lists(d),t=el('tr'),h=el('th'),b=el('button',`${+d.slice(8)}일`);h.scope='row';b.type='button';b.setAttribute('aria-label',`${nice(d)} 명단 열기`);b.onclick=()=>{go(d);$('home').scrollIntoView()};h.append(b);
+  const cell=(a,k)=>{const c=el('td');a.forEach(r=>{const v=by.get(r.name)||{i:0,w:0};v[k]++;by.set(r.name,v)});if(a.length)c.append(el('b',a.length+'명'),a.map((r,i)=>(k==='w'?`${i+1}. `:'')+r.name).join(', '));else c.textContent=!ready?'':conf[d]?.off&&k==='i'?'쉬는 날':'없음';return c};
+  t.append(h,cell(ins,'i'),cell(waits,'w'));return t}));
+ $('sum').replaceChildren(...[...by].sort((a,b)=>b[1].i-a[1].i||b[1].w-a[1].w||a[0].localeCompare(b[0],'ko')).map(([n,v])=>{const l=el('li');l.append(el('span',n),el('span',`참석 ${v.i}, 대기 ${v.w}`));return l}));
+ $('sum0').hidden=!ready||by.size>0;$('copyM').disabled=!ready}
+let deleting=false,shown='';const btn=new Map();
+function drawMembers(){
+ const {ins,waits}=lists(),st=new Map([...ins.map(r=>[r.name,['yes','참여']]),...waits.map((r,i)=>[r.name,['wait',r.auto?'자동 대기':'대기',`${i+1}. `]])]);
+ $('mh').textContent=`회원 목록${mem.length?` ${mem.length}명`:''}`;
+ const key=mem.map(m=>m.id+m.name).join('|');
+ if(key!==shown){shown=key;btn.clear();$('members').replaceChildren(...mem.map(m=>{const l=el('li'),b=el('button',m.name);b.type='button';b.append(el('small'));b.onclick=()=>tap(m);btn.set(m.id,b);l.append(b);return l}))}
+ for(const m of mem){const b=btn.get(m.id),[c,t,n='']=st.get(m.name)||['','미신청'];b.className=c;b.firstChild.data=n+m.name;b.lastChild.textContent=deleting?'삭제':t;b.disabled=!ready||ro}
+ $('members').classList.toggle('del',deleting);$('edit').textContent=deleting?'삭제 마치기':'회원 삭제';$('edit').setAttribute('aria-pressed',deleting);
+ $('edit').hidden=!mem.length;$('edit').disabled=!ready||ro;
+ $('hint').textContent=deleting?'삭제할 회원을 누르세요.':day<soon||conf[day]?.off?'이름을 누르면 이 날의 기록을 볼 수 있어요.':'누를 때마다 참여, 대기, 미신청 순서로 바뀌어요.';
+ $('hint').hidden=!mem.length;$('noM').hidden=!ready||mem.length>0}
+$('edit').onclick=()=>{deleting=!deleting;draw()};
+function tap(m){
+ soon=upcoming();if(deleting||day<soon||conf[day]?.off)return open(m,true);
+ const k=day+'_'+m.id,old=rows.find(x=>x.date===day&&x.name===m.name),p=pend.get(k)||{id:old?.id||k,date:day,name:m.name,want:old?.want||'',from:old?.want||'',at0:old?.at};
+ p.want=p.want==='in'?'wait':p.want==='wait'?'':'in';p.at=p.want===p.from?p.at0:Date.now();
+ pend.set(k,p);clearTimeout(p.timer);p.timer=setTimeout(()=>flush(k),700);
+ draw();say(`${m.name}님, ${nice(day)} ${p.want==='in'?(lists().waits.some(x=>x.id===p.id)?'정원이 차서 자동 대기':'참여'):p.want?'대기':'미신청'}`)}
+let chain=Promise.resolve();
+function flush(k){const p=pend.get(k);if(!p)return chain;clearTimeout(p.timer);
+ return chain=chain.then(async()=>{const want=p.want;let bad=null;
+  if(want!==p.from)try{const ref=db.doc('rsvps/'+p.id);if(want)await ref.set({date:p.date,name:p.name,want,at:p.at});else await ref.delete()}catch(e){bad=e}
+  if(bad){pend.delete(k);clearTimeout(p.timer);if(bad.code==='invalid_argument')ro=true;say(ro?'지금 계정은 보기만 할 수 있어요. 운영진에게 편집 권한을 요청해 주세요.':`${p.name}님 신청을 저장하지 못했어요. 다시 눌러 주세요.`)}
+  else if(p.want===want){if(pend.get(k)===p)pend.delete(k)}
+  else{p.from=want;p.at0=want?p.at:undefined} // 저장 중에 또 눌렀으면 다음 저장에서 처리
+  draw()})}
+const flushAll=()=>{for(const k of [...pend.keys()])flush(k);return chain};
+addEventListener('pagehide',flushAll);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushAll()});
+function draw(){
+ const ds=sats(month),ym=`${+month.slice(0,4)}년 ${+month.slice(5)}월`;
+ document.querySelectorAll('.ym').forEach(e=>e.textContent=ym);
+ $('days').style.gridTemplateColumns=`repeat(${ds.length},minmax(0,1fr))`;
+ $('days').replaceChildren(...ds.map(d=>{const b=el('button',`${+d.slice(8)}일`,d<soon?'past':'');b.type='button';b.append(el('small',conf[d]?.off?'쉬는 날':d<soon?'지난 모임':d===soon?'다음 모임':ready?`참여 ${lists(d).ins.length}`:'토'));b.setAttribute('aria-pressed',d===day);b.onclick=()=>go(d);return b}));
+ drawMonth(ds);drawMembers();
+ const {ins,waits}=lists(),c=cap(),off=!!conf[day]?.off,memo=String(conf[day]?.note||'');
+ $('note').hidden=!off&&!memo;$('note').textContent=[off?`${nice(day)}은 쉬는 날이에요.`:'',memo].filter(Boolean).join(' ');
+ $('count').textContent=ready?`${nice(day)} 참여 ${ins.length}/${c}명`:nice(day);
+ $('left').textContent=!ready||off?'':day<soon?'지난 모임':ins.length<c?`${c-ins.length}자리 남음`:'정원 마감';
+ // 네 구역(코트 2개 × 앞뒤)에 신청 순서대로 채움
+ const zone=[[],[],[],[]];for(let i=0;i<c;i++)zone[i%8<4?(i%4<2?0:1):(i%4<2?2:3)].push(ins[i]);
+ $('courts').replaceChildren(...[0,1].map(n=>{const k=el('div',null,'court');k.innerHTML=LINES;k.setAttribute('role','group');k.setAttribute('aria-label',`${n+1}번 코트`);
+  for(const z of[zone[n*2],zone[n*2+1]]){const h=el('div',null,'half');h.append(...z.map(r=>r?chip(r):el('span',ready?'빈자리':'')));k.append(h)}return k}));
+ $('waits').replaceChildren(...waits.map((r,i)=>{const l=el('li'),b=chip(r),s=el('span',r.name);s.append(el('small',r.auto?'자리가 나면 자동 참여':'참여 미정'));b.replaceChildren(el('b',i+1),s);l.append(b);return l}));
+ $('none').hidden=!ready||waits.length>0;
+ $('add').disabled=!ready||busy||ro;
+ $('copy').disabled=!ready;
+ for(const i of['minus','plus','save','off','memo'])$(i).disabled=!ready||busy||ro;
+ $('cap').textContent=cap(soon)+'명';$('offL').textContent=`${nice(day)}은 쉬어요`;
+ if(!memoDirty){$('memo').value=memo;$('off').checked=off}
+}
+async function write(fn,ok){
+ if(busy||!db)return false;busy=true;draw();let done=false;
+ try{await flushAll();await fn();say(typeof ok==='function'?ok():ok);done=true}
+ catch(e){if(e?.code==='invalid_argument'){ro=true;say('지금 계정은 보기만 할 수 있어요. 운영진에게 편집 권한을 요청해 주세요.')}else say('저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+ busy=false;draw();return done}
+$('join').onsubmit=async e=>{e.preventDefault();if(!ready||ro||busy)return;
+ const have=new Set(mem.map(m=>m.name)),all=[...new Set($('name').value.split(/[,，、\n]/).map(n=>n.trim().slice(0,10)).filter(Boolean))],fresh=all.filter(n=>!have.has(n));
+ if(!fresh.length){if(all.length)say('이미 목록에 있는 이름이에요. 동명이인은 구분해서 적어 주세요.');return}
+ if(await write(async()=>{for(const name of fresh)await db.collection('members').doc().set({name,at:Date.now()})},`${fresh.join(', ')}님을 회원 목록에 추가했어요.`))$('name').value=''};
+function open(p,isMember){
+ const r=isMember?eff().find(x=>x.date===day&&x.name===p.name):p,shut=day<soon||!!conf[day]?.off;
+ pick={name:p.name,row:r,mid:isMember?p.id:null,day};
+ const st=!r?'미신청':lists().ins.some(x=>x.id===r.id)?'참여':'대기';
+ $('dName').textContent=`${p.name}님`;$('dDay').textContent=`${nice(day)} 토요일, 지금 ${st}${!r&&shut?'. 신청할 수 없는 날이에요.':''}`;
+ $('dIn').disabled=r?r.want==='in':shut;$('dWait').disabled=r?r.want!=='in':shut;
+ $('dDel').hidden=!r||(isMember&&deleting);$('dOut').hidden=!isMember||!deleting;$('dIn').hidden=$('dWait').hidden=isMember&&deleting;$('dlg').showModal()}
+function choose(want){const p=pick;$('dlg').close();
+ soon=upcoming();if(!p.row&&p.day<soon){go(soon);say('지난 모임이라 다음 날짜로 바꿨어요. 다시 신청해 주세요.');return}
+ // 날짜와 회원으로 문서 이름을 정해 두 사람이 동시에 눌러도 한 번만 신청됨
+ const id=p.row?p.row.id:`${p.day}_${p.mid}`,ref=db.doc('rsvps/'+id),v={want,at:Date.now()};
+ write(()=>p.row?ref.update(v):ref.set({date:p.day,name:p.name,...v}),()=>`${p.name}님, ${nice(p.day)} ${want==='wait'?'대기로 신청했어요.':lists(p.day).waits.some(x=>x.id===id)?'정원이 차서 대기 순번에 올렸어요.':'참여로 신청했어요.'}`)}
+$('dIn').onclick=()=>choose('in');$('dWait').onclick=()=>choose('wait');
+$('dClose').onclick=()=>$('dlg').close();
+$('dDel').onclick=()=>{const p=pick;$('dlg').close();write(()=>db.doc('rsvps/'+p.row.id).delete(),`${p.name}님의 ${nice(p.day)} 신청을 취소했어요.`)};
+$('dOut').onclick=()=>{const p=pick;$('dlg').close();write(()=>db.doc('members/'+p.mid).delete(),`${p.name}님을 회원 목록에서 삭제했어요. 신청 기록은 남아 있어요.`)};
+const step=n=>{const c=cap(soon)+n;if(c>=4&&c<=12)write(()=>db.doc('settings/club').set({hist:[...hist().filter(h=>h.from<soon),{from:soon,cap:c}]}),`${nice(soon)}부터 정원을 ${c}명으로 바꿨어요.`)};
+$('minus').onclick=()=>step(-2);$('plus').onclick=()=>step(2);
+$('memo').oninput=$('off').onchange=()=>{memoDirty=true};
+$('set').onsubmit=async e=>{e.preventDefault();const d=day,v={off:$('off').checked,note:$('memo').value.trim()};
+ if(await write(()=>db.doc('settings/'+d).set(v),`${nice(d)} 설정을 저장했어요.`)){memoDirty=false;const b=$('save');b.textContent='저장했어요';setTimeout(()=>b.textContent='저장',1800)}};
+$('copy').onclick=async()=>{const {ins,waits}=lists(),b=$('copy'),n=a=>a.length?a.map((r,i)=>`${i+1}. ${r.name}`).join('\n'):'없음';
+ const memo=$('note').hidden?'':$('note').textContent+'\n';
+ try{await navigator.clipboard.writeText(`[일테동 테니스] ${nice(day)}(토) 10~12시, 2코트\n${memo}\n참여 ${ins.length}/${cap()}명\n${n(ins)}\n\n대기 ${waits.length}명\n${n(waits)}`);b.textContent='복사했어요'}catch{b.textContent='복사하지 못했어요'}
+ setTimeout(()=>b.textContent='단톡방용 명단 복사',1800)};
+$('copyM').onclick=async()=>{const b=$('copyM'),n=(a,num)=>a.map((r,i)=>(num?`${i+1}. `:'')+r.name).join(', ')||'없음';
+ try{await navigator.clipboard.writeText(`[일테동 테니스] ${+month.slice(0,4)}년 ${+month.slice(5)}월 명단\n`+sats(month).map(d=>{const {ins,waits}=lists(d);return `\n${nice(d)}(토)${conf[d]?.off?' 쉬는 날':''}\n참석 ${ins.length}명: ${n(ins)}\n대기 ${waits.length}명: ${n(waits,true)}`}).join('\n'));b.textContent='복사했어요'}catch{b.textContent='복사하지 못했어요'}
+ setTimeout(()=>b.textContent='월 명단 복사',1800)};
+async function boot(){
+ const late=setTimeout(()=>say('명단을 아직 불러오지 못했어요. 연결을 확인하고 있어요.'),10000);
+ const fail=()=>{clearTimeout(late);ready=false;say('명단을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.');draw()};
+ try{db=await window.claude?.use('db')}catch{}
+ if(!db)return fail();
+ let a=false,b=false,c=false;const got=()=>{if(a&&b&&c&&!ready){ready=true;clearTimeout(late);say(ro?'지금 계정은 보기만 할 수 있어요. 신청하려면 운영진에게 편집 권한을 요청해 주세요.':'')}draw()};
+ db.collection('rsvps').onSnapshot(s=>{rows=s.docs.map(d=>({...d.data(),id:d.id})).map(r=>({...r,name:String(r.name||''),at:Number(r.at)||0}));if(!s.metadata.fromCache)a=true;got()},fail);
+ db.collection('members').onSnapshot(s=>{mem=s.docs.map(d=>({id:d.id,name:String(d.data().name||'')})).filter(m=>m.name).sort((x,y)=>x.name.localeCompare(y.name,'ko'));if(!s.metadata.fromCache)c=true;got()},fail);
+ db.collection('settings').onSnapshot(s=>{conf=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)b=true;got()},fail);
+ try{const u=await window.claude.use('user');if(u&&await u.can('data.write')===false){ro=true;if(ready)say('지금 계정은 보기만 할 수 있어요. 신청하려면 운영진에게 편집 권한을 요청해 주세요.');draw()}}catch{}
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({day,name:$('name').value,memo:memoDirty?[$('memo').value,$('off').checked]:null}));
+const start=d=>{if(/^\d{4}-\d\d-\d\d$/.test(d?.day)){day=d.day;month=day.slice(0,7)}if(d?.name)$('name').value=d.name;if(d?.memo){memoDirty=true;$('memo').value=d.memo[0];$('off').checked=d.memo[1]}draw();boot()};
+draw();
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>

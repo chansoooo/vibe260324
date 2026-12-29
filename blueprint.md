@@ -13,6 +13,7 @@ This is a simple web application that generates lottery numbers.
 *   **Real-time Market Data:** WTI Oil and Silver price mini charts at the top of the site, integrated with theme switching.
 *   **Partnership Inquiry Form:** A simple contact form for partnerships, powered by Formspree.
 *   **쌍등기 (Ssangdeunggi) game:** A self-contained 3D action RPG prototype served at `/ssangdeung/` (`ssangdeung/index.html`, loads three.js from jsDelivr). The lotto page links to it from the top controls ("쌍등기 게임 하기").
+*   **일테동 테니스 동호회:** Saturday sign-up page at `/tennis/`. Shared data lives in Firebase Firestore (`tennis/firebase-config.js`, `tennis/store.js`, rules in `tennis/firestore.rules`). The lotto page links to it from the top controls ("테니스 동호회").
 
 ## Design
 

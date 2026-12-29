@@ -78,7 +78,8 @@ h1, h2 {
     margin-bottom: 1rem;
 }
 
-#game-link {
+#game-link,
+#tennis-link {
     color: var(--accent-color);
     font-size: 0.9rem;
     font-weight: 600;
@@ -89,7 +90,8 @@ h1, h2 {
     transition: background-color var(--transition-speed), color var(--transition-speed);
 }
 
-#game-link:hover {
+#game-link:hover,
+#tennis-link:hover {
     background-color: var(--accent-color);
     color: #ffffff;
 }
