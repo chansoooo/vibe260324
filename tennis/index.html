@@ -177,6 +177,15 @@ summary{padding:14px 0;font-weight:700;cursor:pointer}
 #set button{background:var(--ink);color:var(--line)}
 #set input[type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--clay)}
 #cap{font-size:22px;font-weight:700;min-width:3.200em;text-align:center}
+.bk{display:grid;gap:14px;max-width:620px;padding-bottom:20px}
+.bk p{margin:0}
+.bk button{background:var(--ink);color:var(--line)}
+.bk #bkFile{border:2px solid var(--ink);padding:9px 12px}
+#bkMsg{font-weight:700;min-height:26px}
+#rs label{display:flex;gap:12px;align-items:center;min-height:44px}
+#rs input{width:24px;min-height:24px;height:24px;accent-color:var(--clay)}
+#rsGo{background:var(--green);color:var(--line)}
+#rsNo{background:#ecdccd}
 footer{background:var(--deep);padding:22px max(5vw,16px)}
 dialog{border:0;border-radius:10px;padding:24px;width:min(92vw,360px);background:var(--line);color:var(--ink)}
 dialog::backdrop{background:#2a120ab0}
@@ -203,11 +212,20 @@ dialog div{display:grid;gap:10px;margin-top:16px}
 <input id="memo" maxlength="80" placeholder="예: 1번 코트만 사용합니다">
 <div><button id="save">저장</button></div>
 </form></details>
+<details id="bk"><summary>백업과 복구</summary>
+<div class="bk">
+<p>모임이 끝나고 게임을 입력한 뒤 매주 한 번 백업해 두세요. <span id="bkLast"></span></p>
+<div class="row"><button id="bkSave" type="button">전체 백업 받기</button><button id="bkXls" type="button">엑셀로 받기</button></div>
+<label for="bkFile">복구할 백업 파일(.json)</label>
+<input id="bkFile" type="file" accept=".json,application/json">
+<p id="bkMsg" role="status"></p>
+</div></details>
 </div></section>
 </main>
 <footer><div class="in">일테동 테니스 동호회, 토요일 오전 10시에 만나요.</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><h2 id="dName"></h2><p id="dDay"></p><div><button id="dIn" type="button">참여</button><button id="dWait" type="button">대기</button><button id="dDel" type="button">신청 취소</button><button id="dClose" type="button">닫기</button><button id="dOut" type="button">회원 목록에서 삭제</button></div></dialog>
 
+<dialog id="rs" aria-labelledby="rsT"><h2 id="rsT">없어진 기록 되살리기</h2><p id="rsD" style="margin-top:10px"></p><div id="rsL"></div><div><button id="rsGo" type="button">되살리기</button><button id="rsNo" type="button">닫기</button></div></dialog>
 <script src="firebase-config.js"></script>
 <script src="store.js"></script>
 <script>
@@ -365,6 +383,54 @@ function editGame(id,k,v){
  chain=chain.then(()=>db.doc('games/'+id).update({[k]:v})).then(()=>gsay('저장했어요.'),gFail).then(()=>{const n=edits.get(id);if(n&&n[k]===v){const m={...n};delete m[k];if(Object.keys(m).length)edits.set(id,m);else edits.delete(id)}draw()})}
 $('addG').onclick=()=>{const d=day;$('addG').disabled=true;
  chain=chain.then(()=>db.collection('games').doc().set({date:d,a1:'',a2:'',b1:'',b2:'',sa:'',sb:'',at:Date.now()})).then(()=>gsay('게임을 추가했어요. 선수와 점수를 고르세요.'),gFail).then(draw)};
+// 백업과 복구
+const bsay=t=>{$('bkMsg').textContent=t};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const lastBk=()=>{let v='';try{v=localStorage.getItem('lastBackup')||''}catch{}$('bkLast').textContent=v?`이 기기에서 마지막 백업: ${v}`:''};lastBk();
+const loaded=()=>{if(ready&&gReady&&!gErr)return true;bsay('기록을 아직 다 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.');return false};
+const download=(blob,name)=>{const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+// 규칙이 허용하는 칸만 골라 담음. 형식이 틀리면 null
+const str=(v,n)=>typeof v==='string'&&v.length<=n,num=v=>typeof v==='number'&&isFinite(v),isDay=v=>/^\d{4}-\d\d-\d\d$/.test(v),sc=v=>/^[0-7]?$/.test(v)&&typeof v==='string';
+const CLEAN={
+ members:x=>str(x.name,10)&&x.name&&num(x.at)?{name:x.name,at:x.at}:null,
+ rsvps:x=>isDay(x.date)&&str(x.name,10)&&x.name&&['in','wait'].includes(x.want)&&num(x.at)?{date:x.date,name:x.name,want:x.want,at:x.at}:null,
+ games:x=>isDay(x.date)&&['a1','a2','b1','b2'].every(k=>str(x[k],10))&&sc(x.sa)&&sc(x.sb)&&num(x.at)?{date:x.date,a1:x.a1,a2:x.a2,b1:x.b1,b2:x.b2,sa:x.sa,sb:x.sb,at:x.at}:null,
+ settings:x=>{const o={};if(Array.isArray(x.hist))o.hist=x.hist.filter(h=>h&&isDay(h.from)&&num(h.cap)).map(h=>({from:h.from,cap:h.cap}));if(typeof x.off==='boolean')o.off=x.off;if(str(x.note,80))o.note=x.note;return Object.keys(o).length?o:null}};
+const current=()=>({members:mem,rsvps:rows,games,settings:Object.entries(conf).map(([id,v])=>({...v,id}))});
+$('bkSave').onclick=async()=>{if(!loaded())return;await flushAll();await chain;
+ const c=current(),data={};for(const k in CLEAN)data[k]=c[k].map(x=>{const v=CLEAN[k](x);return v&&{id:x.id,...v}}).filter(Boolean);
+ download(new Blob([JSON.stringify({app:'iltedong-tennis',version:1,savedAt:new Date().toISOString(),data},null,1)],{type:'application/json'}),`일테동-백업-${today()}.json`);
+ try{localStorage.setItem('lastBackup',today())}catch{}lastBk();
+ bsay(`회원 ${data.members.length}명, 신청 ${data.rsvps.length}건, 게임 ${data.games.length}건을 백업했어요.`)};
+const script=src=>new Promise((ok,no)=>{const x=el('script');x.src=src;x.onload=ok;x.onerror=no;document.head.append(x)});
+$('bkXls').onclick=async()=>{if(!loaded())return;await flushAll();await chain;bsay('엑셀 파일을 만드는 중이에요.');
+ try{if(!window.XLSX)await script('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+  const by=(a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at-b.at,wb=XLSX.utils.book_new(),n=v=>v===''?'':+v;
+  const add=(name,head,body,w)=>{const x=XLSX.utils.aoa_to_sheet([head,...body]);x['!cols']=w.map(wch=>({wch}));XLSX.utils.book_append_sheet(wb,x,name)};
+  add('게임',['날짜','왼쪽 1','왼쪽 2','점수','점수','오른쪽 1','오른쪽 2'],[...games].sort(by).map(g=>[g.date,g.a1,g.a2,n(g.sa),n(g.sb),g.b1,g.b2]),[12,10,10,6,6,10,10]);
+  const ys=[...new Set(games.map(g=>g.date.slice(0,4)))].sort().reverse();
+  add('순위',['연도','순위','이름','승','무','패','점수'],ys.flatMap(y=>ranking(+y).map(p=>[+y,p.r,p.n,p.w,p.d,p.l,p.pt])),[8,6,10,6,6,6,8]);
+  const ds=[...new Set(rows.map(r=>r.date))].sort();
+  add('신청',['날짜','구분','순번','이름'],ds.flatMap(d=>{const {ins,waits}=lists(d);return [...ins.map((r,i)=>[d,'참여',i+1,r.name]),...waits.map((r,i)=>[d,'대기',i+1,r.name])]}),[12,8,6,10]);
+  add('회원',['이름'],mem.map(m=>[m.name]),[12]);
+  download(new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`일테동-기록-${today()}.xlsx`);
+  bsay('엑셀 파일을 받았어요. 복구에는 쓸 수 없으니 전체 백업도 함께 받아 두세요.')}catch{bsay('엑셀 파일을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.')}};
+let missing=null;
+$('bkFile').onchange=async()=>{const f=$('bkFile').files[0];$('bkFile').value='';if(!f||!loaded())return;await flushAll();await chain;
+ let b;try{b=JSON.parse(await f.text())}catch{}
+ if(b?.app!=='iltedong-tennis'||!b.data){bsay('이 사이트에서 받은 백업 파일이 아니에요.');return}
+ // 지금 없는 기록만 추림. 같은 이름의 회원, 같은 날 같은 사람의 신청은 이미 있는 것으로 봄
+ const c=current(),names=new Set(mem.map(m=>m.name)),sign=new Set(rows.map(r=>r.date+'|'+r.name));missing={};
+ for(const k in CLEAN){const ids=new Set(c[k].map(x=>x.id));missing[k]=(Array.isArray(b.data[k])?b.data[k]:[]).flatMap(x=>{const v=x&&CLEAN[k](x);
+  if(!v||typeof x.id!=='string'||!/^[\w-]{1,100}$/.test(x.id)||ids.has(x.id)||(k==='members'&&names.has(v.name))||(k==='rsvps'&&sign.has(v.date+'|'+v.name)))return [];return [[x.id,v]]})}
+ const L=[['members','회원','명'],['rsvps','신청','건'],['games','게임','건'],['settings','정원·공지 설정','건']].filter(([k])=>missing[k].length);
+ if(!L.length){bsay('없어진 기록이 없어요. 백업한 내용이 모두 그대로 있습니다.');return}
+ const at=new Date(b.savedAt);$('rsD').textContent=`${isNaN(at)?'':`${at.getMonth()+1}월 ${at.getDate()}일 `}백업에는 있는데 지금은 없는 기록이에요. 백업한 뒤에 일부러 취소하거나 삭제한 것도 되살아나니 필요한 것만 고르세요.`;
+ $('rsL').replaceChildren(...L.map(([k,t,u])=>{const l=el('label'),i=el('input');i.type='checkbox';i.checked=true;i.id='rs-'+k;l.append(i,`${t} ${missing[k].length}${u}`);return l}));bsay('');$('rs').showModal()};
+$('rsNo').onclick=()=>$('rs').close();
+$('rsGo').onclick=async()=>{const todo=Object.keys(missing).filter(k=>$('rs-'+k)?.checked).flatMap(k=>missing[k].map(([id,v])=>[k+'/'+id,v]));$('rs').close();if(!todo.length)return;
+ let ok=0;for(let i=0;i<todo.length;i+=20){const res=await Promise.allSettled(todo.slice(i,i+20).map(([p,v])=>db.doc(p).set(v)));ok+=res.filter(x=>x.status==='fulfilled').length;bsay(`되살리는 중이에요. ${ok}/${todo.length}`)}
+ bsay(ok===todo.length?`${ok}건을 되살렸어요.`:`${todo.length}건 중 ${ok}건을 되살렸어요. 같은 파일을 다시 올리면 나머지를 이어서 되살려요.`)};
 async function boot(){
  const late=setTimeout(()=>say('명단을 아직 불러오지 못했어요. 연결을 확인하고 있어요.'),10000);
  const fail=()=>{clearTimeout(late);ready=false;say('명단을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.');draw()};
@@ -372,7 +438,7 @@ async function boot(){
  if(!db)return fail();
  let a=false,b=false,c=false;const got=()=>{if(a&&b&&c&&!ready){ready=true;clearTimeout(late);say(ro?'지금 계정은 보기만 할 수 있어요. 신청하려면 운영진에게 편집 권한을 요청해 주세요.':'')}draw()};
  db.collection('rsvps').onSnapshot(s=>{rows=s.docs.map(d=>({...d.data(),id:d.id})).map(r=>({...r,name:String(r.name||''),at:Number(r.at)||0}));if(!s.metadata.fromCache)a=true;got()},fail);
- db.collection('members').onSnapshot(s=>{mem=s.docs.map(d=>({id:d.id,name:String(d.data().name||'')})).filter(m=>m.name).sort((x,y)=>x.name.localeCompare(y.name,'ko'));if(!s.metadata.fromCache)c=true;got()},fail);
+ db.collection('members').onSnapshot(s=>{mem=s.docs.map(d=>({id:d.id,name:String(d.data().name||''),at:Number(d.data().at)||0})).filter(m=>m.name).sort((x,y)=>x.name.localeCompare(y.name,'ko'));if(!s.metadata.fromCache)c=true;got()},fail);
  db.collection('games').onSnapshot(s=>{games=s.docs.map(d=>({...d.data(),id:d.id})).map(g=>({...g,at:Number(g.at)||0}));if(!s.metadata.fromCache)gReady=true;draw()},()=>{gErr='게임 기록을 불러오지 못했어요.';draw()});
  db.collection('settings').onSnapshot(s=>{conf=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)b=true;got()},fail);
  try{const u=await window.claude.use('user');if(u&&await u.can('data.write')===false){ro=true;if(ready)say('지금 계정은 보기만 할 수 있어요. 신청하려면 운영진에게 편집 권한을 요청해 주세요.');draw()}}catch{}
