@@ -21,6 +21,19 @@ service cloud.firestore {
         && request.resource.data.want in ['in', 'wait']
         && request.resource.data.at is number;
     }
+    match /games/{id} {
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['date', 'a1', 'a2', 'b1', 'b2', 'sa', 'sb', 'at'])
+        && request.resource.data.date is string
+        && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.a1 is string && request.resource.data.a1.size() <= 10
+        && request.resource.data.a2 is string && request.resource.data.a2.size() <= 10
+        && request.resource.data.b1 is string && request.resource.data.b1.size() <= 10
+        && request.resource.data.b2 is string && request.resource.data.b2.size() <= 10
+        && request.resource.data.sa in ['', '0', '1', '2', '3', '4', '5', '6', '7']
+        && request.resource.data.sb in ['', '0', '1', '2', '3', '4', '5', '6', '7']
+        && request.resource.data.at is number;
+    }
     match /settings/{id} {
       allow read: if true;
       allow create, update: if request.resource.data.keys().hasOnly(['hist', 'off', 'note'])

@@ -59,17 +59,26 @@ h1{font-size:clamp(40px,6.2vw,52px)}
 #note{margin-bottom:12px;padding:10px 14px;background:var(--line);color:var(--ink);border-radius:6px;font-weight:500}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:12px}
 #count{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
-.courts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,20px)}
-.court{position:relative;aspect-ratio:11/19;background:var(--court);padding:12px 8px;display:grid;grid-template-rows:1fr 1fr;gap:28px;box-shadow:0 0 0 clamp(5px,1vw,10px) var(--deep)}
-.court>svg{position:absolute;inset:0;width:100%;height:100%}
-.half{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:space-evenly;padding:0 6%}
-.half button,.half span{min-height:44px;padding:4px;font-size:15px;border-radius:22px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;line-height:36px}
-.half button{box-shadow:0 3px 0 #0003}
-.half span{border:2px dashed #fff8f0a0;line-height:32px;font-size:13px}
-.sub{font-size:14px;margin-top:20px}
+#gameBox{align-self:start;container-type:inline-size}
+#games{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#games li{background:var(--court);padding:6px 10px 12px;box-shadow:inset 0 0 0 5px var(--court),inset 0 0 0 7px var(--line)}
+.gh{display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-weight:700}
+.gh button{background:none;color:var(--line);font-weight:500;padding:8px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:0 4px}
+.tm{display:grid;gap:6px}
+.sc{display:flex;gap:6px;align-self:stretch;align-items:center;background:linear-gradient(var(--line),var(--line)) center/3px 100% no-repeat}
+#games select{font:inherit;font-weight:700;width:100%;min-height:46px;border:0;border-radius:6px;padding:4px 20px 4px 8px;color:var(--ink);appearance:none;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232a120a' stroke-width='1.500'/%3E%3C/svg%3E") right 7px center/9px no-repeat}
+#games .sc select{width:50px;font-size:24px;padding:2px 4px;text-align:center;text-align-last:center;background-image:none}
+#games .win{background-color:var(--ball)}
+#games select:disabled{opacity:.6}
+@container (min-width:480px){.tm{grid-template-columns:1fr 1fr}}
+#addG{width:100%;margin-top:12px;min-height:56px;font-size:18px}
+#gmsg{min-height:26px;margin-top:10px;font-weight:500}
+#noG{padding:22px 0;border-block:2px solid #ffffff50;font-size:18px}
+
 @media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<nav aria-label="메뉴"><a href="#home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="#dcf046"/><path d="M3.5 3.2q6 6.800 0 13.600M16.500 3.200q-6 6.800 0 13.600" fill="none" stroke="#fff" stroke-width="1.600"/></svg>일테동 테니스</a><a href="#wait">대기 명단</a><a href="#month">월별 명단</a><a href="#guide">신청 방법</a></nav>
+<nav aria-label="메뉴"><a href="#home"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="#dcf046"/><path d="M3.5 3.2q6 6.800 0 13.600M16.500 3.200q-6 6.800 0 13.600" fill="none" stroke="#fff" stroke-width="1.600"/></svg>일테동 테니스</a><a href="#gameBox">게임 기록</a><a href="#rank">순위</a><a href="#month">월별 명단</a><a href="#guide">신청 방법</a></nav>
 <main>
 <section class="band hero" id="home"><div class="in">
 <div>
@@ -88,27 +97,37 @@ h1{font-size:clamp(40px,6.2vw,52px)}
 </form>
 <p id="msg" role="status">명단을 불러오는 중이에요.</p>
 </div>
-<div>
+<div id="gameBox">
 <p id="note" hidden></p>
 <div class="top"><span id="count"></span><span id="left"></span></div>
-<div class="courts" id="courts"></div>
-<p class="sub">신청한 순서대로 보여요. 실제 조 편성은 아니에요.</p>
+<ol id="games" aria-label="게임 기록"></ol>
+<p id="noG">아직 기록한 게임이 없어요.</p>
+<button id="addG" type="button">게임 추가</button>
+<p id="gmsg" role="status"></p>
 </div>
 </div></section>
 
 <style>
-#wait{background:var(--green)}
-#wait .top{margin-bottom:18px}
-#waits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
-#waits button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:60px}
-#waits b{font-size:22px;font-variant-numeric:tabular-nums}
-#waits small{display:block;font-size:13px;font-weight:400}
-#none{padding:22px 0;border-block:2px solid #ffffff50;font-size:18px}
+#rank{background:var(--green)}
+#rank .mon{margin:0;gap:12px}
+#rank .mon h2{margin-right:auto}
+#rank .mon button{background:#ffffff1f}
+#rank .rule{margin-top:10px;max-width:60ch}
+#rank table{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums}
+#rank th,#rank td{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid #ffffff40}
+#rank thead th{border-bottom:2px solid var(--line)}
+#rank th:first-child{width:4em}
+#rank th:last-child,#rank td:last-child{text-align:right;padding-right:0;width:4.500em}
+#rank td:nth-child(2){font-weight:700;font-size:18px}
+#rank td:last-child{font-weight:700;font-size:22px}
+#rank .top1 td:first-child,#rank .top1 td:last-child{color:var(--ball)}
+#noR{padding:22px 0;margin-top:18px;border-block:2px solid #ffffff50;font-size:18px}
 </style>
-<section class="band" id="wait"><div class="in">
-<div class="top"><h2>대기 명단</h2></div>
-<ol id="waits"></ol>
-<p id="none">아직 대기자가 없어요.</p>
+<section class="band" id="rank"><div class="in">
+<div class="mon"><h2 id="rankT">연간 순위</h2><button id="yPrev" type="button" aria-label="이전 해">‹</button><button id="yNext" type="button" aria-label="다음 해">›</button></div>
+<p class="rule">이기면 점수 차에 1점을 더해 얻고, 지면 점수 차만큼 잃어요. 6:4라면 승자는 +3점, 패자는 −2점이고 비기면 0점이에요.</p>
+<table id="rankB"><thead><tr><th scope="col">순위</th><th scope="col">이름</th><th scope="col">전적</th><th scope="col">점수</th></tr></thead><tbody id="rrows"></tbody></table>
+<p id="noR"></p>
 </div></section>
 
 <style>
@@ -158,9 +177,10 @@ dialog div{display:grid;gap:10px;margin-top:16px}
 <section class="band" id="guide"><div class="in">
 <h2>신청 방법</h2>
 <dl>
-<div><dt>참여</dt><dd>날짜를 고르고 회원 이름을 한 번 누르면 참여예요. 정원이 차 있으면 대기 명단에 순서대로 올라가고, 자리가 나면 자동으로 참여가 됩니다.</dd></div>
+<div><dt>참여</dt><dd>날짜를 고르고 회원 이름을 한 번 누르면 참여예요. 정원이 차 있으면 대기 순번에 올라가고, 자리가 나면 자동으로 참여가 됩니다.</dd></div>
 <div><dt>대기</dt><dd>아직 확실하지 않으면 한 번 더 눌러 대기로 두세요. 자동으로 참여가 되지 않으니, 확정되면 참여로 바꾸세요.</dd></div>
-<div><dt>변경과 취소</dt><dd>대기에서 한 번 더 누르면 신청이 취소돼요. 코트나 대기 명단의 이름을 눌러도 바꾸거나 취소할 수 있어요.</dd></div>
+<div><dt>변경과 취소</dt><dd>대기에서 한 번 더 누르면 신청이 취소돼요.</dd></div>
+<div><dt>게임 기록</dt><dd>날짜를 고르고 게임 추가를 누른 뒤, 참여자 네 명과 점수를 고르세요. 고르는 즉시 저장되고 지난 모임도 기록할 수 있어요.</dd></div>
 </dl>
 <details><summary>운영진 설정</summary>
 <form id="set">
@@ -196,9 +216,8 @@ const pend=new Map();
 const eff=()=>{if(!pend.size)return rows;const o=rows.filter(r=>![...pend.values()].some(p=>p.id===r.id));for(const p of pend.values())if(p.want)o.push({id:p.id,date:p.date,name:p.name,want:p.want,at:p.at});return o};
 const lists=(d=day)=>{const a=eff().filter(r=>r.date===d).sort((x,y)=>x.at-y.at||(x.id<y.id?-1:1)),w=a.filter(r=>r.want==='in'),c=cap(d);
  return{ins:w.slice(0,c),waits:[...w.slice(c).map(r=>({...r,auto:true})),...a.filter(r=>r.want!=='in')]}};
-const LINES='<svg viewBox="0 0 110 190" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff8f0" stroke-width="2.500"><path vector-effect="non-scaling-stroke" d="M4 4H106V186H4ZM17 4V186M93 4V186M17 46H93M17 144H93M55 46V144M55 4v4M55 186v-4"/></g><path d="M0 97H110V101H0Z" fill="#7d2e14" opacity=".45"/><path d="M0 93H110V97H0Z" fill="#fff"/></svg>';
-function chip(r){const b=el('button',r.name,'');b.type='button';b.title=r.name;b.disabled=ro;b.onclick=()=>open(r);return b}
-function go(d){day=d;month=d.slice(0,7);memoDirty=false;say('');draw()}
+
+function go(d){day=d;year=+d.slice(0,4);gsay('');month=d.slice(0,7);memoDirty=false;say('');draw()}
 function shift(n){const [y,m]=month.split('-').map(Number),x=new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7),l=sats(x);go(l.includes(soon)?soon:l[0])}
 $('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
 function drawMonth(ds){
@@ -246,12 +265,7 @@ function draw(){
  $('note').hidden=!off&&!memo;$('note').textContent=[off?`${nice(day)}은 쉬는 날이에요.`:'',memo].filter(Boolean).join(' ');
  $('count').textContent=ready?`${nice(day)} 참여 ${ins.length}/${c}명`:nice(day);
  $('left').textContent=!ready||off?'':day<soon?'지난 모임':ins.length<c?`${c-ins.length}자리 남음`:'정원 마감';
- // 네 구역(코트 2개 × 앞뒤)에 신청 순서대로 채움
- const zone=[[],[],[],[]];for(let i=0;i<c;i++)zone[i%8<4?(i%4<2?0:1):(i%4<2?2:3)].push(ins[i]);
- $('courts').replaceChildren(...[0,1].map(n=>{const k=el('div',null,'court');k.innerHTML=LINES;k.setAttribute('role','group');k.setAttribute('aria-label',`${n+1}번 코트`);
-  for(const z of[zone[n*2],zone[n*2+1]]){const h=el('div',null,'half');h.append(...z.map(r=>r?chip(r):el('span',ready?'빈자리':'')));k.append(h)}return k}));
- $('waits').replaceChildren(...waits.map((r,i)=>{const l=el('li'),b=chip(r),s=el('span',r.name);s.append(el('small',r.auto?'자리가 나면 자동 참여':'참여 미정'));b.replaceChildren(el('b',i+1),s);l.append(b);return l}));
- $('none').hidden=!ready||waits.length>0;
+ drawGames(ins);drawRank();
  $('add').disabled=!ready||busy||ro;
  for(const i of['minus','plus','save','off','memo'])$(i).disabled=!ready||busy||ro;
  $('cap').textContent=cap(soon)+'명';$('offL').textContent=`${nice(day)}은 쉬어요`;
@@ -290,6 +304,54 @@ $('set').onsubmit=async e=>{e.preventDefault();const d=day,v={off:$('off').check
 $('copyM').onclick=async()=>{const b=$('copyM'),n=(a,num)=>a.map((r,i)=>(num?`${i+1}. `:'')+r.name).join(', ')||'없음';
  try{await navigator.clipboard.writeText(`[일테동 테니스] ${+month.slice(0,4)}년 ${+month.slice(5)}월 명단\n`+sats(month).map(d=>{const {ins,waits}=lists(d);return `\n${nice(d)}(토)${conf[d]?.off?' 쉬는 날':''}\n참석 ${ins.length}명: ${n(ins)}\n대기 ${waits.length}명: ${n(waits,true)}`}).join('\n'));b.textContent='복사했어요'}catch{b.textContent='복사하지 못했어요'}
  setTimeout(()=>b.textContent='월 명단 복사',1800)};
+// 게임 기록: 왼쪽 팀 두 명, 점수, 오른쪽 팀 두 명
+let games=[],gReady=false,gErr='';const edits=new Map(),gRow=new Map();
+const KEYS=['a1','a2','sa','sb','b1','b2'],KN={a1:'왼쪽 팀 첫 번째 선수',a2:'왼쪽 팀 두 번째 선수',sa:'왼쪽 팀 점수',sb:'오른쪽 팀 점수',b1:'오른쪽 팀 첫 번째 선수',b2:'오른쪽 팀 두 번째 선수'};
+const gsay=t=>{$('gmsg').textContent=t};
+const gFail=e=>{gsay(e?.code==='invalid_argument'?'지금 계정은 보기만 할 수 있어요.':'게임을 저장하지 못했어요. 잠시 뒤 다시 해 주세요.')};
+function makeRow(id){
+ const li=el('li'),h=el('div',null,'gh'),no=el('span'),del=el('button','삭제'),g=el('div',null,'gr'),box={a:el('div',null,'tm'),s:el('div',null,'sc'),b:el('div',null,'tm')},sel={};
+ for(const k of KEYS){const x=sel[k]=el('select');x.id=`g-${id}-${k}`;x.setAttribute('aria-label',KN[k]);x.onchange=()=>editGame(id,k,x.value);box[k[0]].append(x)}
+ let t;del.type='button';del.onclick=()=>{if(!del.dataset.ask){del.dataset.ask=1;del.textContent='정말 삭제';t=setTimeout(()=>{delete del.dataset.ask;del.textContent='삭제'},3000);return}
+  clearTimeout(t);del.disabled=true;chain=chain.then(()=>db.doc('games/'+id).delete()).then(()=>gsay('게임을 삭제했어요.'),e=>{del.disabled=false;gFail(e)})};
+ h.append(no,del);g.append(box.a,box.s,box.b);li.append(h,g);return{li,no,del,sel}}
+function setOpts(x,list,v){const key=JSON.stringify(list);if(x.dataset.k!==key){x.dataset.k=key;x.replaceChildren(...list.map(([val,txt,off])=>{const o=el('option',txt);o.value=val;o.disabled=!!off;return o}))}if(x.value!==v)x.value=v}
+function drawGames(ins){
+ const list=games.filter(g=>g.date===day).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1)).map(g=>({...g,...edits.get(g.id)})),names=ins.map(r=>r.name).sort((a,b)=>a.localeCompare(b,'ko'));
+ const ids=new Set(list.map(g=>g.id));for(const [id,w] of gRow)if(!ids.has(id)){w.li.remove();gRow.delete(id)}
+ list.forEach((g,i)=>{let w=gRow.get(g.id);if(!w)gRow.set(g.id,w=makeRow(g.id));
+  if($('games').children[i]!==w.li)$('games').insertBefore(w.li,$('games').children[i]||null);
+  w.no.textContent=`${i+1}게임`;w.del.disabled=ro;
+  const a=g.sa===''?-1:+g.sa,b=g.sb===''?-1:+g.sb,done=a>=0&&b>=0;
+  for(const k of KEYS){const x=w.sel[k],v=String(g[k]??'');x.disabled=ro;
+   if(k[0]==='s')setOpts(x,[['','-'],...[0,1,2,3,4,5,6,7].map(n=>[String(n),String(n)])],v);
+   else{const others=['a1','a2','b1','b2'].filter(o=>o!==k).map(o=>g[o]);setOpts(x,[['','선수'],...(v&&!names.includes(v)?[v,...names]:names).map(n=>[n,n,others.includes(n)])],v)}
+   x.className=done&&((k==='sa'&&a>b)||(k==='sb'&&b>a))?'win':''}});
+ $('noG').hidden=!gReady||list.length>0;
+ $('noG').textContent=ins.length?'아직 기록한 게임이 없어요.':'참여자가 있으면 게임을 기록할 수 있어요.';
+ $('addG').disabled=!gReady||ro||!ins.length;if(gErr)gsay(gErr)}
+// 순위 점수: 이기면 점수 차 + WIN_BONUS, 지면 -점수 차, 비기면 0
+const WIN_BONUS=1;let year=+day.slice(0,4);
+function ranking(y){
+ const t=new Map();
+ for(const g0 of games){const g={...g0,...edits.get(g0.id)};
+  if(!String(g.date).startsWith(y+'-')||g.sa===''||g.sb===''||![g.a1,g.a2,g.b1,g.b2].every(Boolean))continue;
+  const d=g.sa-g.sb;
+  for(const [n,x] of[[g.a1,d],[g.a2,d],[g.b1,-d],[g.b2,-d]]){const p=t.get(n)||{n,w:0,d:0,l:0,pt:0};p[x>0?'w':x<0?'l':'d']++;p.pt+=x>0?x+WIN_BONUS:x;t.set(n,p)}}
+ const l=[...t.values()].sort((a,b)=>b.pt-a.pt||b.w-a.w||a.n.localeCompare(b.n,'ko'));
+ l.forEach((p,i)=>{p.r=i&&l[i-1].pt===p.pt?l[i-1].r:i+1});return l}
+function drawRank(){
+ const l=ranking(year);$('rankT').textContent=`${year}년 순위`;
+ $('rrows').replaceChildren(...l.map(p=>{const t=el('tr',null,p.r===1?'top1':'');t.append(el('td',p.r+'위'),el('td',p.n),el('td',`${p.w}승 ${p.d}무 ${p.l}패`),el('td',p.pt>0?'+'+p.pt:p.pt<0?'−'+-p.pt:'0'));return t}));
+ $('rankB').hidden=!l.length;$('noR').hidden=l.length>0;
+ $('noR').textContent=gErr||(gReady?`${year}년에는 아직 순위에 넣을 게임이 없어요. 선수 네 명과 점수를 모두 고르면 반영돼요.`:'게임 기록을 불러오는 중이에요.')}
+$('yPrev').onclick=()=>{year--;drawRank()};$('yNext').onclick=()=>{year++;drawRank()};
+function editGame(id,k,v){
+ const e={...edits.get(id),[k]:v};edits.set(id,e);draw();gsay('저장하는 중이에요.');
+ // 바뀐 칸만 저장해 다른 사람이 고친 칸을 덮어쓰지 않음
+ chain=chain.then(()=>db.doc('games/'+id).update({[k]:v})).then(()=>gsay('저장했어요.'),gFail).then(()=>{const n=edits.get(id);if(n&&n[k]===v){const m={...n};delete m[k];if(Object.keys(m).length)edits.set(id,m);else edits.delete(id)}draw()})}
+$('addG').onclick=()=>{const d=day;$('addG').disabled=true;
+ chain=chain.then(()=>db.collection('games').doc().set({date:d,a1:'',a2:'',b1:'',b2:'',sa:'',sb:'',at:Date.now()})).then(()=>gsay('게임을 추가했어요. 선수와 점수를 고르세요.'),gFail).then(draw)};
 async function boot(){
  const late=setTimeout(()=>say('명단을 아직 불러오지 못했어요. 연결을 확인하고 있어요.'),10000);
  const fail=()=>{clearTimeout(late);ready=false;say('명단을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.');draw()};
@@ -298,12 +360,13 @@ async function boot(){
  let a=false,b=false,c=false;const got=()=>{if(a&&b&&c&&!ready){ready=true;clearTimeout(late);say(ro?'지금 계정은 보기만 할 수 있어요. 신청하려면 운영진에게 편집 권한을 요청해 주세요.':'')}draw()};
  db.collection('rsvps').onSnapshot(s=>{rows=s.docs.map(d=>({...d.data(),id:d.id})).map(r=>({...r,name:String(r.name||''),at:Number(r.at)||0}));if(!s.metadata.fromCache)a=true;got()},fail);
  db.collection('members').onSnapshot(s=>{mem=s.docs.map(d=>({id:d.id,name:String(d.data().name||'')})).filter(m=>m.name).sort((x,y)=>x.name.localeCompare(y.name,'ko'));if(!s.metadata.fromCache)c=true;got()},fail);
+ db.collection('games').onSnapshot(s=>{games=s.docs.map(d=>({...d.data(),id:d.id})).map(g=>({...g,at:Number(g.at)||0}));if(!s.metadata.fromCache)gReady=true;draw()},()=>{gErr='게임 기록을 불러오지 못했어요.';draw()});
  db.collection('settings').onSnapshot(s=>{conf=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache)b=true;got()},fail);
  try{const u=await window.claude.use('user');if(u&&await u.can('data.write')===false){ro=true;if(ready)say('지금 계정은 보기만 할 수 있어요. 신청하려면 운영진에게 편집 권한을 요청해 주세요.');draw()}}catch{}
 }
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({day,name:$('name').value,memo:memoDirty?[$('memo').value,$('off').checked]:null}));
-const start=d=>{if(/^\d{4}-\d\d-\d\d$/.test(d?.day)){day=d.day;month=day.slice(0,7)}if(d?.name)$('name').value=d.name;if(d?.memo){memoDirty=true;$('memo').value=d.memo[0];$('off').checked=d.memo[1]}draw();boot()};
+const start=d=>{if(/^\d{4}-\d\d-\d\d$/.test(d?.day)){day=d.day;month=day.slice(0,7);year=+day.slice(0,4)}if(d?.name)$('name').value=d.name;if(d?.memo){memoDirty=true;$('memo').value=d.memo[0];$('off').checked=d.memo[1]}draw();boot()};
 draw();
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
